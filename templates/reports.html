@@ -1,0 +1,334 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="mb-4">
+    <h3 class="fw-bold text-white mb-1">
+        <i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>
+        IT Asset Management Reports
+    </h3>
+    <p class="text-secondary mb-0">
+        Overview of assets, assignments, servicing and damages.
+    </p>
+</div>
+
+
+<!-- Summary Cards -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 h-100"
+             style="background:#162238; border-left:4px solid #3b82f6 !important;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-2">Total Assets</p>
+                        <h2 class="fw-bold text-primary mb-0">{{ total_assets }}</h2>
+                    </div>
+                    <i class="bi bi-pc-display fs-1 text-primary opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 h-100"
+             style="background:#162238; border-left:4px solid #22c55e !important;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-2">Total Assignments</p>
+                        <h2 class="fw-bold text-success mb-0">{{ total_assignments }}</h2>
+                    </div>
+                    <i class="bi bi-person-check fs-1 text-success opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 h-100"
+             style="background:#162238; border-left:4px solid #f59e0b !important;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-2">Total Services</p>
+                        <h2 class="fw-bold text-warning mb-0">{{ total_services }}</h2>
+                    </div>
+                    <i class="bi bi-tools fs-1 text-warning opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 h-100"
+             style="background:#162238; border-left:4px solid #ef4444 !important;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-2">Total Damage Reports</p>
+                        <h2 class="fw-bold text-danger mb-0">{{ total_damages }}</h2>
+                    </div>
+                    <i class="bi bi-exclamation-triangle fs-1 text-danger opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Asset Report -->
+<div class="card border-0 shadow-sm mb-4"
+     style="background:#162238;">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold text-white mb-3">
+            <i class="bi bi-pc-display-horizontal text-primary me-2"></i>
+            Asset Report
+        </h5>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Asset Code</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for asset in assets %}
+                    <tr>
+                        <td class="fw-semibold">{{ asset.asset_code }}</td>
+                        <td>{{ asset.name }}</td>
+                        <td>{{ asset.category.name }}</td>
+                        <td>{{ asset.asset_type }}</td>
+
+                        <td>
+                            {% if asset.status == 'Available' %}
+                                <span class="badge bg-success">Available</span>
+                            {% elif asset.status == 'Assigned' %}
+                                <span class="badge bg-primary">Assigned</span>
+                            {% elif asset.status == 'Under Service' %}
+                                <span class="badge bg-warning text-dark">Under Service</span>
+                            {% elif asset.status == 'Damaged' %}
+                                <span class="badge bg-danger">Damaged</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ asset.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ asset.department.name|default:"-" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-secondary py-4">
+                            No asset records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Assignment Report -->
+<div class="card border-0 shadow-sm mb-4"
+     style="background:#162238;">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold text-white mb-3">
+            <i class="bi bi-person-check text-success me-2"></i>
+            Assignment Report
+        </h5>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Asset</th>
+                        <th>Employee</th>
+                        <th>Assigned Date</th>
+                        <th>Return Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for assignment in assignments %}
+                    <tr>
+                        <td class="fw-semibold">
+                            {{ assignment.asset.asset_code }}
+                        </td>
+                        <td>{{ assignment.employee.name }}</td>
+                        <td>{{ assignment.assigned_date|date:"d M Y" }}</td>
+                        <td>
+                            {% if assignment.return_date %}
+                                {{ assignment.return_date|date:"d M Y" }}
+                            {% else %}
+                                <span class="badge bg-warning text-dark">
+                                    Not Returned
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">
+                            No assignment records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Servicing Report -->
+<div class="card border-0 shadow-sm mb-4"
+     style="background:#162238;">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold text-white mb-3">
+            <i class="bi bi-tools text-warning me-2"></i>
+            Servicing Report
+        </h5>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Asset</th>
+                        <th>Vendor</th>
+                        <th>Service Date</th>
+                        <th>Status</th>
+                        <th>Cost</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for service in services %}
+                    <tr>
+                        <td class="fw-semibold">
+                            {{ service.asset.asset_code }}
+                        </td>
+                        <td>{{ service.vendor }}</td>
+                        <td>{{ service.service_date|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if service.service_status == 'Completed' %}
+                                <span class="badge bg-success">Completed</span>
+                            {% elif service.service_status == 'In Progress' %}
+                                <span class="badge bg-warning text-dark">In Progress</span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ service.service_status }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>৳ {{ service.cost }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-secondary py-4">
+                            No service records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Damage Report -->
+<div class="card border-0 shadow-sm mb-4"
+     style="background:#162238;">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold text-white mb-3">
+            <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+            Damage Report
+        </h5>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Asset</th>
+                        <th>Reported Date</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for damage in damages %}
+                    <tr>
+                        <td class="fw-semibold">
+                            {{ damage.asset.asset_code }}
+                        </td>
+                        <td>{{ damage.reported_date|date:"d M Y" }}</td>
+                        <td>{{ damage.description }}</td>
+
+                        <td>
+                            {% if damage.status == 'Resolved' %}
+                                <span class="badge bg-success">Resolved</span>
+                            {% elif damage.status == 'Under Repair' %}
+                                <span class="badge bg-warning text-dark">Under Repair</span>
+                            {% else %}
+                                <span class="badge bg-danger">
+                                    {{ damage.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">
+                            No damage records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}IT Asset Management{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            color-scheme: dark;
+
+            --bg: #0b1120;
+            --sidebar: #111c30;
+            --panel: #162238;
+            --panel-light: #1b2a42;
+            --border: #2b3c56;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --primary: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 265px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 22px 15px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px 25px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #1e3a5f;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+
+        .brand h5 {
+            color: #f1f5f9;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .sidebar-section {
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            padding: 12px 13px 8px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 13px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #bdc9d9;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar a i {
+            font-size: 17px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #1e3a5f;
+            color: #60a5fa;
+        }
+
+        .sidebar a.active {
+            border-left: 3px solid #3b82f6;
+        }
+
+        /* Sidebar Profile */
+
+        .sidebar-profile {
+            border-top: 1px solid var(--border);
+            margin-top: 25px;
+            padding: 18px 10px 5px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            background: #263b59;
+            color: #93c5fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .sidebar-profile strong {
+            color: #e2e8f0;
+            font-size: 13px;
+        }
+
+        .sidebar-profile small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Main Area */
+
+        .main-wrapper {
+            margin-left: 265px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: var(--sidebar);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+        }
+
+        .page-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin: 0;
+        }
+
+        .main-content {
+            padding: 28px;
+            min-height: calc(100vh - 70px);
+            background: var(--bg);
+        }
+
+        /* Cards */
+
+        .card,
+        .modal-content,
+        .dropdown-menu {
+            background: var(--panel) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 10px;
+        }
+
+        .card-header,
+        .card-footer {
+            background: var(--sidebar) !important;
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+
+        .card-body {
+            color: var(--text);
+        }
+
+        /* Text */
+
+        h1, h2, h3, h4, h5, h6,
+        label, .form-label {
+            color: #f1f5f9;
+        }
+
+        p, .text-secondary, .text-muted {
+            color: var(--muted) !important;
+        }
+
+        /* ALL FORM CONTROLS */
+
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+        select,
+        textarea,
+        .form-control,
+        .form-select {
+            background-color: var(--panel-light) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 7px !important;
+            min-height: 42px;
+            box-shadow: none !important;
+        }
+
+        textarea,
+        textarea.form-control {
+            min-height: 110px;
+        }
+
+        input::placeholder,
+        textarea::placeholder,
+        .form-control::placeholder {
+            color: #94a3b8 !important;
+            opacity: 1;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus,
+        .form-control:focus,
+        .form-select:focus {
+            background-color: var(--panel-light) !important;
+            color: #ffffff !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+        }
+
+        select option {
+            background-color: var(--panel);
+            color: var(--text);
+        }
+
+        input:disabled,
+        select:disabled,
+        textarea:disabled,
+        .form-control:disabled,
+        .form-select:disabled {
+            background-color: #26364d !important;
+            color: #94a3b8 !important;
+            opacity: 0.8;
+        }
+
+        input[type="date"],
+        input[type="time"],
+        input[type="datetime-local"] {
+            color-scheme: dark;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            accent-color: var(--primary);
+        }
+
+        .form-check-input {
+            background-color: var(--panel-light);
+            border-color: #64748b;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .form-text,
+        .helptext {
+            color: var(--muted) !important;
+        }
+
+        .errorlist {
+            color: #fca5a5;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        /* Browser Autofill */
+
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        textarea:-webkit-autofill,
+        select:-webkit-autofill {
+            -webkit-text-fill-color: #e2e8f0 !important;
+            -webkit-box-shadow: 0 0 0 1000px #1b2a42 inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        /* Tables */
+
+        .table {
+            --bs-table-color: #e2e8f0;
+            --bs-table-bg: #162238;
+            --bs-table-border-color: #334155;
+            --bs-table-striped-color: #e2e8f0;
+            --bs-table-striped-bg: #192943;
+            --bs-table-hover-color: #ffffff;
+            --bs-table-hover-bg: #203653;
+
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+
+        .table > :not(caption) > * > * {
+            background-color: var(--panel);
+            color: var(--text);
+            border-bottom-color: var(--border);
+        }
+
+        .table thead th {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            white-space: nowrap;
+        }
+
+        .table-hover tbody tr:hover > * {
+            background: #203653 !important;
+            color: #ffffff !important;
+        }
+
+        /* Buttons */
+
+        .btn {
+            border-radius: 7px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline-secondary {
+            color: #cbd5e1;
+            border-color: #64748b;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        /* Badges and Alerts */
+
+        .badge {
+            font-weight: 600;
+        }
+
+        .alert {
+            border-radius: 8px;
+        }
+
+        /* Bootstrap white utility overrides */
+
+        .bg-white {
+            background-color: var(--panel) !important;
+        }
+
+        .text-dark {
+            color: var(--text) !important;
+        }
+
+        .border {
+            border-color: var(--border) !important;
+        }
+
+        /* Mobile Responsive */
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 6px 11px;
+            border-radius: 7px;
+        }
+
+        @media (max-width: 767px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .mobile-toggle {
+                display: inline-block;
+            }
+
+            .page-title {
+                font-size: 14px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-pc-display-horizontal"></i>
+            </div>
+
+            <div>
+                <h5>ITAMS Portal</h5>
+                <small>Asset Management System</small>
+            </div>
+        </div>
+
+        <div class="sidebar-section">OVERVIEW</div>
+
+        <a href="{% url 'dashboard' %}"
+           class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2"></i>
+            Dashboard
+        </a>
+
+        <div class="sidebar-section">OPERATIONS</div>
+
+        <a href="{% url 'asset_list' %}"
+           class="{% if 'asset' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-pc-display"></i>
+            Assets Inventory
+        </a>
+
+        <a href="{% url 'assignment_list' %}"
+           class="{% if 'assignment' in request.resolver_match.url_name or 'return_asset' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-person-workspace"></i>
+            Assignments
+        </a>
+
+        <a href="{% url 'service_list' %}"
+           class="{% if 'service' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-tools"></i>
+            Servicing
+        </a>
+
+        <a href="{% url 'damage_list' %}"
+           class="{% if 'damage' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-exclamation-triangle"></i>
+            Damage Management
+        </a>
+
+        <div class="sidebar-section">ORGANIZATION & SETUP</div>
+
+        <a href="{% url 'employee_list' %}"
+           class="{% if 'employee' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-people"></i>
+            Employees
+        </a>
+
+        <a href="{% url 'department_list' %}"
+           class="{% if 'department' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-building"></i>
+            Departments
+        </a>
+
+        <a href="{% url 'category_list' %}"
+           class="{% if 'category' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-tags"></i>
+            Asset Categories
+        </a>
+
+        <div class="sidebar-section">ANALYTICS</div>
+
+        <a href="{% url 'reports' %}"
+           class="{% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+            <i class="bi bi-bar-chart-line"></i>
+            Reports
+        </a>
+
+        {% if user.is_authenticated %}
+        <div class="sidebar-profile">
+            <div class="d-flex align-items-center gap-2">
+
+                <div class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div class="flex-grow-1 overflow-hidden">
+                    <strong>{{ request.user.username }}</strong>
+                    <br>
+                    <small>Administrator</small>
+                </div>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit"
+        class="btn btn-sm btn-outline-danger d-flex align-items-center gap-2 px-3"
+        title="Logout">
+
+    <i class="bi bi-box-arrow-right"></i>
+    <span>Logout</span>
+
+</button>
+                </form>
+
+            </div>
+        </div>
+        {% endif %}
+
+    </aside>
+
+    <!-- Main Wrapper -->
+
+    <div class="main-wrapper">
+
+        <!-- Topbar -->
+
+        <header class="topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="mobile-toggle"
+                        type="button"
+                        onclick="document.getElementById('sidebar').classList.toggle('show')">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <h5 class="page-title">
+                    {% with page=request.resolver_match.url_name %}
+                        {% if page == 'dashboard' %}
+                            Dashboard
+                        {% elif 'asset' in page %}
+                            Asset Management
+                        {% elif 'employee' in page %}
+                            Employee Management
+                        {% elif 'department' in page %}
+                            Department Management
+                        {% elif 'category' in page %}
+                            Asset Categories
+                        {% elif 'assignment' in page or page == 'return_asset' %}
+                            Asset Assignments
+                        {% elif 'service' in page %}
+                            Asset Servicing
+                        {% elif 'damage' in page %}
+                            Damage Management
+                        {% elif page == 'reports' %}
+                            Reports
+                        {% else %}
+                            IT Asset Management
+                        {% endif %}
+                    {% endwith %}
+                </h5>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-shield-check text-primary"></i>
+                <small class="text-secondary">Admin Panel</small>
+            </div>
+
+        </header>
+
+        <!-- Page Content -->
+
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

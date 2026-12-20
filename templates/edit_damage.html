@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Edit Damage Record{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h3 class="fw-bold mb-1">
+        <i class="bi bi-pencil-square text-warning me-2"></i>
+        Update Damage Record
+    </h3>
+
+    <p class="text-secondary mb-0">
+        Update damage details and repair status of the asset.
+    </p>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden"
+     style="background-color: #162238; max-width: 900px;">
+
+    <div class="card-header border-bottom px-4 py-3"
+         style="background-color: #1b2a42; border-color: #2b3c56 !important;">
+
+        <h6 class="fw-bold mb-0">
+            <i class="bi bi-clipboard-data text-info me-2"></i>
+            Update Damage Information
+        </h6>
+
+    </div>
+
+    <div class="card-body p-4">
+
+        <div class="alert border-0 mb-4"
+             style="background-color: #1e293b; color: #94a3b8;">
+
+            <i class="bi bi-info-circle text-info me-2"></i>
+            Update the damage description or repair status.
+            Previous damage records should be preserved.
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="row">
+
+                {% for field in form %}
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-semibold">
+                        {{ field.label }}
+
+                        {% if field.field.required %}
+                            <span class="text-danger">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="form-text text-secondary mt-2">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="text-danger small mt-2">
+                            <i class="bi bi-exclamation-circle me-1"></i>
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <hr style="border-color: #2b3c56;">
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Update Damage
+                </button>
+
+                <a href="{% url 'damage_list' %}"
+                   class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-x-lg me-1"></i>
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

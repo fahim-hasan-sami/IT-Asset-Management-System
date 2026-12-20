@@ -1,0 +1,121 @@
+
+{% extends 'base.html' %}
+{% block title %}Return Asset | IT Asset Management{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h3 class="fw-bold text-light mb-1">Return Asset</h3>
+    <p class="text-secondary mb-0">
+        Complete the asset return process and update assignment records.
+    </p>
+</div>
+
+<div class="card border-0 shadow-sm mb-4"
+     style="background:#162238; max-width:800px;">
+
+    <div class="card-header py-3"
+         style="background:#1b2a42; border-bottom:1px solid #2b3c56;">
+
+        <h6 class="text-light fw-semibold mb-0">
+            <i class="bi bi-info-circle text-primary me-2"></i>
+            Assignment Information
+        </h6>
+    </div>
+
+    <div class="card-body p-4">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <small class="text-secondary">Asset Name</small>
+                <h6 class="text-light fw-semibold mt-1 mb-0">
+                    {{ assignment.asset.name }}
+                </h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-secondary">Asset Code</small>
+                <h6 class="text-info fw-semibold mt-1 mb-0">
+                    {{ assignment.asset.asset_code }}
+                </h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-secondary">Employee</small>
+                <h6 class="text-light fw-semibold mt-1 mb-0">
+                    <i class="bi bi-person-circle text-secondary me-1"></i>
+                    {{ assignment.employee.name }}
+                </h6>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-secondary">Assigned Date</small>
+                <h6 class="text-light fw-semibold mt-1 mb-0">
+                    {{ assignment.assigned_date|date:"d M Y" }}
+                </h6>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm"
+     style="background:#162238; max-width:800px;">
+
+    <div class="card-header py-3"
+         style="background:#1b2a42; border-bottom:1px solid #2b3c56;">
+
+        <h6 class="text-light fw-semibold mb-0">
+            <i class="bi bi-calendar-check text-success me-2"></i>
+            Return Details
+        </h6>
+    </div>
+
+    <div class="card-body p-4">
+
+        <div class="alert alert-warning small mb-4">
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            Confirm the actual date on which the employee returned this asset.
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="return_date"
+                       class="form-label text-light fw-semibold">
+                    Return Date <span class="text-danger">*</span>
+                </label>
+
+                <input type="date"
+                       id="return_date"
+                       name="return_date"
+                       class="form-control"
+                       required>
+
+                <div class="form-text text-secondary">
+                    Select the actual asset return date.
+                </div>
+            </div>
+
+            <hr style="border-color:#334155;">
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Confirm Return
+                </button>
+
+                <a href="{% url 'assignment_list' %}"
+                   class="btn btn-outline-secondary px-4">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,233 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Employees | IT Asset Management{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+        <h3 class="fw-bold mb-1">
+            <i class="bi bi-people-fill text-primary me-2"></i>
+            Employee Management
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Manage employee information and records.
+        </p>
+    </div>
+
+    <a href="{% url 'add_employee' %}" class="btn btn-primary px-3">
+        <i class="bi bi-person-plus-fill me-2"></i>
+        Add Employee
+    </a>
+
+</div>
+
+
+<!-- Employee Records -->
+<div class="card border-0 shadow-sm"
+     style="background-color: #162238;">
+
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2 px-4 py-3"
+         style="background-color: #1b2a42; border-color: #2b3c56;">
+
+        <div>
+            <h5 class="fw-semibold mb-1">
+                <i class="bi bi-person-lines-fill text-primary me-2"></i>
+                Employee Records
+            </h5>
+
+            <small class="text-secondary">
+                List of all registered employees.
+            </small>
+        </div>
+
+        <span class="badge rounded-pill bg-primary px-3 py-2">
+            <i class="bi bi-people me-1"></i>
+            Employee List
+        </span>
+
+    </div>
+
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr style="background-color: #1b2a42;">
+
+                        <th class="px-4 py-3 text-secondary small">
+                            <i class="bi bi-upc-scan me-1"></i>
+                            Employee ID
+                        </th>
+
+                        <th class="px-3 py-3 text-secondary small">
+                            <i class="bi bi-person me-1"></i>
+                            Name
+                        </th>
+
+                        <th class="px-3 py-3 text-secondary small">
+                            <i class="bi bi-envelope me-1"></i>
+                            Email
+                        </th>
+
+                        <th class="px-3 py-3 text-secondary small">
+                            <i class="bi bi-diagram-3 me-1"></i>
+                            Department
+                        </th>
+
+                        <th class="px-3 py-3 text-secondary small">
+                            <i class="bi bi-briefcase me-1"></i>
+                            Designation
+                        </th>
+
+                        <th class="px-4 py-3 text-secondary small text-center">
+                            <i class="bi bi-gear me-1"></i>
+                            Actions
+                        </th>
+
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for employee in employees %}
+
+                    <tr>
+
+                        <td class="px-4 py-3">
+                            <span class="fw-semibold text-info">
+                                {{ employee.employee_id }}
+                            </span>
+                        </td>
+
+
+                        <td class="px-3 py-3">
+                            <div class="d-flex align-items-center gap-2">
+
+                                <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                     style="width: 35px; height: 35px; min-width: 35px;
+                                            background-color: #253b5b; color: #93c5fd;">
+
+                                    <i class="bi bi-person-fill"></i>
+
+                                </div>
+
+                                <span class="fw-semibold">
+                                    {{ employee.name }}
+                                </span>
+
+                            </div>
+                        </td>
+
+
+                        <td class="px-3 py-3">
+                            <span class="text-info">
+                                <i class="bi bi-envelope me-1"></i>
+                                {{ employee.email|default:"-" }}
+                            </span>
+                        </td>
+
+
+                        <td class="px-3 py-3">
+                            <span class="badge rounded-pill px-3 py-2"
+                                  style="background-color: #263b55; color: #bfdbfe;">
+
+                                <i class="bi bi-building me-1"></i>
+                                {{ employee.department }}
+
+                            </span>
+                        </td>
+
+
+                        <td class="px-3 py-3 text-secondary">
+                            {{ employee.designation|default:"-" }}
+                        </td>
+
+
+                        <td class="px-4 py-3">
+
+                            <div class="d-flex justify-content-center gap-2">
+
+                                <a href="{% url 'edit_employee' employee.id %}"
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Edit Employee">
+
+                                    <i class="bi bi-pencil-square me-1"></i>
+                                    Edit
+
+                                </a>
+
+
+                                <a href="{% url 'delete_employee' employee.id %}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   title="Delete Employee">
+
+                                    <i class="bi bi-trash3 me-1"></i>
+                                    Delete
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+
+                            <i class="bi bi-people display-5 text-secondary"></i>
+
+                            <h6 class="mt-3 fw-semibold">
+                                No Employees Found
+                            </h6>
+
+                            <p class="text-secondary small mb-3">
+                                No employee records are available yet.
+                            </p>
+
+                            <a href="{% url 'add_employee' %}"
+                               class="btn btn-sm btn-primary">
+
+                                <i class="bi bi-person-plus me-1"></i>
+                                Add First Employee
+
+                            </a>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-footer px-4 py-3"
+         style="background-color: #1b2a42; border-color: #2b3c56;">
+
+        <small class="text-secondary">
+            <i class="bi bi-shield-check text-success me-1"></i>
+            Employee records are managed through the ITAMS portal.
+        </small>
+
+    </div>
+
+</div>
+
+{% endblock %}

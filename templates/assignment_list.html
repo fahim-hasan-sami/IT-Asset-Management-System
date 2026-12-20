@@ -1,0 +1,121 @@
+
+{% extends 'base.html' %}
+{% block title %}Asset Assignments | IT Asset Management{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <h3 class="fw-bold text-light mb-1">Asset Assignment History</h3>
+        <p class="text-secondary mb-0">
+            Track assigned assets and employee return records.
+        </p>
+    </div>
+
+    <a href="{% url 'add_assignment' %}" class="btn btn-primary px-3 py-2">
+        <i class="bi bi-plus-lg me-1"></i> Assign New Asset
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm" style="background:#162238;">
+
+    <div class="card-header py-3 d-flex justify-content-between align-items-center flex-wrap gap-2"
+         style="background:#1b2a42; border-bottom:1px solid #2b3c56;">
+
+        <h6 class="text-light fw-semibold mb-0">
+            <i class="bi bi-arrow-left-right text-primary me-2"></i>
+            Assignment Records
+        </h6>
+
+        <span class="badge bg-primary">
+            {{ assignments|length }} Records
+        </span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0"
+               style="--bs-table-bg:transparent; --bs-table-color:#cbd5e1; --bs-table-border-color:#2b3c56; --bs-table-hover-bg:#1e304b; --bs-table-hover-color:#fff;">
+
+            <thead style="background:#1b2a42;">
+                <tr>
+                    <th class="px-3 py-3 text-info small">Asset Code</th>
+                    <th class="py-3 text-info small">Asset Name</th>
+                    <th class="py-3 text-info small">Employee</th>
+                    <th class="py-3 text-info small">Assigned Date</th>
+                    <th class="py-3 text-info small">Return Date</th>
+                    <th class="py-3 text-info small">Status</th>
+                    <th class="py-3 text-info small text-center">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for assignment in assignments %}
+                <tr>
+                    <td class="px-3 fw-semibold text-info">
+                        {{ assignment.asset.asset_code }}
+                    </td>
+
+                    <td class="text-light">
+                        {{ assignment.asset.name }}
+                    </td>
+
+                    <td class="fw-semibold text-light">
+                        <i class="bi bi-person-circle text-secondary me-1"></i>
+                        {{ assignment.employee.name }}
+                    </td>
+
+                    <td class="text-secondary">
+                        {{ assignment.assigned_date|date:"d M Y" }}
+                    </td>
+
+                    <td class="text-secondary">
+                        {% if assignment.return_date %}
+                            {{ assignment.return_date|date:"d M Y" }}
+                        {% else %}
+                            <span class="text-warning">Not Returned</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if assignment.return_date %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle me-1"></i> Returned
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-clock me-1"></i> Assigned
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-center">
+                        {% if not assignment.return_date %}
+                            <a href="{% url 'return_asset' assignment.id %}"
+                               class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-arrow-return-left me-1"></i>
+                                Return
+                            </a>
+                        {% else %}
+                            <span class="text-secondary small">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i>
+                                Completed
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-5">
+                        <i class="bi bi-inbox fs-1 text-secondary d-block mb-2"></i>
+                        <span class="text-secondary">No assignment records found.</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}

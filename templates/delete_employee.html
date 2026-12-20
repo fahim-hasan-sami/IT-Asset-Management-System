@@ -1,0 +1,216 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Employee | IT Asset Management{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+        <h3 class="fw-bold mb-1 text-danger">
+            <i class="bi bi-person-x-fill me-2"></i>
+            Delete Employee
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Review employee information before deleting.
+        </p>
+    </div>
+
+    <a href="{% url 'employee_list' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>
+        Back to Employees
+    </a>
+
+</div>
+
+
+<!-- Delete Confirmation Card -->
+<div class="card border-0 shadow-sm"
+     style="background-color: #162238; max-width: 800px;">
+
+    <!-- Card Header -->
+    <div class="card-header border-bottom px-4 py-3"
+         style="background-color: #451f2b; border-color: #713344 !important;">
+
+        <h5 class="fw-semibold mb-1 text-danger">
+            <i class="bi bi-shield-exclamation me-2"></i>
+            Delete Confirmation
+        </h5>
+
+        <small class="text-secondary">
+            Employee deletion requires your confirmation.
+        </small>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <!-- Warning Message -->
+        <div class="d-flex align-items-start gap-3 p-3 rounded mb-4"
+             style="background-color: rgba(220, 53, 69, 0.10);
+                    border: 1px solid rgba(220, 53, 69, 0.30);">
+
+            <i class="bi bi-exclamation-triangle-fill text-danger fs-3"></i>
+
+            <div>
+                <h5 class="fw-bold text-danger mb-1">
+                    Are you sure?
+                </h5>
+
+                <p class="text-secondary mb-0">
+                    You are about to delete employee
+                    <strong class="text-light">{{ employee.name }}</strong>.
+                    Please review the details before proceeding.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Employee Information -->
+        <h6 class="fw-semibold mb-3">
+            <i class="bi bi-person-vcard text-primary me-2"></i>
+            Employee Information
+        </h6>
+
+
+        <div class="rounded p-3 mb-4"
+             style="background-color: #0b1120; border: 1px solid #2b3c56;">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <span class="text-secondary small">
+                        <i class="bi bi-upc-scan me-1"></i>
+                        Employee ID
+                    </span>
+
+                    <h6 class="fw-semibold mt-1 mb-0">
+                        {{ employee.employee_id }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <span class="text-secondary small">
+                        <i class="bi bi-person me-1"></i>
+                        Employee Name
+                    </span>
+
+                    <h6 class="fw-semibold mt-1 mb-0">
+                        {{ employee.name }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <span class="text-secondary small">
+                        <i class="bi bi-envelope me-1"></i>
+                        Email Address
+                    </span>
+
+                    <h6 class="fw-semibold mt-1 mb-0 text-info">
+                        {{ employee.email }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <span class="text-secondary small">
+                        <i class="bi bi-telephone me-1"></i>
+                        Phone
+                    </span>
+
+                    <h6 class="fw-semibold mt-1 mb-0">
+                        {{ employee.phone|default:"-" }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3 mb-md-0">
+
+                    <span class="text-secondary small">
+                        <i class="bi bi-building me-1"></i>
+                        Department
+                    </span>
+
+                    <h6 class="fw-semibold mt-1 mb-0">
+                        {{ employee.department }}
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <span class="text-secondary small">
+                        <i class="bi bi-briefcase me-1"></i>
+                        Designation
+                    </span>
+
+                    <h6 class="fw-semibold mt-1 mb-0">
+                        {{ employee.designation|default:"-" }}
+                    </h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Important Notice -->
+        <div class="d-flex align-items-start gap-2 mb-4">
+
+            <i class="bi bi-info-circle-fill text-warning mt-1"></i>
+
+            <p class="text-secondary small mb-0">
+                This action cannot be undone. If this employee has
+                existing asset assignment history, deletion may be
+                restricted by the database relationship.
+            </p>
+
+        </div>
+
+
+        <!-- Confirmation Form -->
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="d-flex flex-wrap gap-2 pt-3 border-top"
+                 style="border-color: #2b3c56 !important;">
+
+                <button type="submit" class="btn btn-danger px-4">
+                    <i class="bi bi-trash3 me-2"></i>
+                    Confirm Delete
+                </button>
+
+                <a href="{% url 'employee_list' %}"
+                   class="btn btn-outline-secondary px-4">
+
+                    <i class="bi bi-x-circle me-2"></i>
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
